@@ -1,0 +1,14 @@
+<div class="notification-container" [ngClass]="positionClass">
+  <div
+    class="notification-container__stack"
+    [class.notification-container__stack--center]="isCenter"
+  >
+    <wy-notification
+      *ngFor="let item of items; trackBy: trackById"
+      [notification]="item"
+      (closeRequested)="closeRequested.emit($event)"
+      (actionRequested)="actionRequested.emit($event)"
+      (leaveFinished)="leaveFinished.emit($event)"
+    ></wy-notification>
+  </div>
+</div>

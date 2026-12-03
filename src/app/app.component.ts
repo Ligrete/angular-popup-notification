@@ -1,79 +1,46 @@
-import { CommonModule } from '@angular/common';
-import { Component, Input, OnInit } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
-import { MatInputModule } from '@angular/material/input';
-import {
-  NotificationData,
-  PopupNotificationModule,
-} from '@em-libs/em-popup-notifications';
-import { AppService } from './app-service.service';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { NotificationService } from '@wy/popup-notifications';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [
-    CommonModule,
-    PopupNotificationModule,
-    MatInputModule,
-    FormsModule,
-    MatButtonModule,
-  ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class AppComponent implements OnInit {
-  @Input() data: NotificationData = {
-    title: 'Test',
-    text: 'Hi asdnand;ahoewhcpq hcdfhhspiueie23473y2c4dshc gwcwrcw wgercbxc hher qhwe1g1d',
-    duration: 3000,
+export class AppComponent {
+  public readonly notifications = inject(NotificationService);
+
+  public readonly handleUndo = (): void => {
+    this.notifications.info('Действие отменено');
   };
 
-  constructor(private appService: AppService) {}
-
-  ngOnInit(): void {
-    const list: NotificationData[] = [
-      {
-        title: 'test 1',
-        text: 'content test',
-        duration: 1000,
-      },
-      {
-        title: 'test 2',
-        text: 'content test',
-        duration: 7000,
-      },
-      {
-        title: 'test 3',
-        text: 'content test',
-        submitButton: 'Accept',
-        cancelButton: 'Cancel',
-        duration: 3000,
-      },
-      {
-        title: 'test 4',
-        text: 'content test',
-        submitButton: 'Accept',
-        duration: 5000,
-      },
-      {
-        title: 'test 5',
-        text: 'content test',
-        cancelButton: 'Cancel',
-        duration: 6000,
-      },
-    ];
-
-    if (list) {
-      list.forEach((val: NotificationData) => {
-        this.appService.create(val);
-      });
+  public showMany(): void {
+    for (let index = 1; index <= 12; index += 1) {
+      this.notifications.success(
+        `Уведомление ${index}`,
+        index % 2 === 0
+          ? 'Описание для проверки очереди и высоты карточки'
+          : undefined,
+      );
     }
   }
 
-  create() {
-    if (this.data) {
-      this.appService.create(this.data);
-    }
+  public showCenterQueue(): void {
+    this.notifications.error(
+      'Указанное время в зале уже занято',
+      'Закройте уведомление кликом по затемнению',
+      { preset: 'center' },
+    );
+    this.notifications.success(
+      'Следующее из очереди',
+      'Появится после закрытия первого',
+      { preset: 'center' },
+    );
+    this.notifications.info(
+      'И ещё одно',
+      'Очередь центральных уведомлений',
+      { preset: 'center' },
+    );
   }
 }

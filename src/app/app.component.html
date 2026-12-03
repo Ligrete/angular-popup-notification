@@ -1,29 +1,96 @@
-<div class="form">
-  <mat-form-field class="example-form-field" appearance="outline">
-    <mat-label>title</mat-label>
-    <input type="text" matInput [(ngModel)]="data.title">
-  </mat-form-field>
+<main class="demo">
+  <header class="demo__header">
+    <h1 class="demo__title">Notification Service</h1>
+    <p class="demo__subtitle">
+      CDK Overlay + ComponentPortal. Никакого MatSnackBar.
+    </p>
+  </header>
 
-  <mat-form-field class="example-form-field" appearance="outline">
-    <mat-label>text</mat-label>
-    <input type="text" matInput [(ngModel)]="data.text">
-  </mat-form-field>
+  <section class="demo__section">
+    <h2 class="demo__section-title">Базовые типы</h2>
+    <div class="demo__grid">
+      <button
+        class="demo__button demo__button--success"
+        type="button"
+        (click)="notifications.success('Сеанс сохранён')"
+      >
+        success
+      </button>
+      <button
+        class="demo__button demo__button--warning"
+        type="button"
+        (click)="notifications.warning('Свободных мест осталось мало', 'Проверьте расписание')"
+      >
+        warning
+      </button>
+      <button
+        class="demo__button demo__button--info"
+        type="button"
+        (click)="notifications.info('Данные обновлены')"
+      >
+        info
+      </button>
+      <button
+        class="demo__button demo__button--error"
+        type="button"
+        (click)="notifications.error('Указанное время в зале уже занято', 'Выберите другое время или зал', { preset: 'center' })"
+      >
+        error + center
+      </button>
+    </div>
+  </section>
 
-  <mat-form-field class="example-form-field" appearance="outline">
-    <mat-label>duration</mat-label>
-    <input type="number" matInput [(ngModel)]="data.duration">
-  </mat-form-field>
+  <section class="demo__section">
+    <h2 class="demo__section-title">Переопределения</h2>
+    <div class="demo__grid">
+      <button
+        class="demo__button"
+        type="button"
+        (click)="notifications.success('Сохранено', undefined, { position: 'top-right', duration: 7000 })"
+      >
+        top-right, 7 секунд
+      </button>
+      <button
+        class="demo__button"
+        type="button"
+        (click)="notifications.show({ title: 'С кнопкой действия', description: 'Нажмите «Отменить»', type: 'info', actionLabel: 'Отменить', action: handleUndo })"
+      >
+        action
+      </button>
+      <button
+        class="demo__button"
+        type="button"
+        (click)="notifications.show({ title: 'Без крестика', description: 'dismissible: false', type: 'warning', dismissible: false })"
+      >
+        dismissible: false
+      </button>
+    </div>
+  </section>
 
-
-  <mat-form-field class="example-form-field" appearance="outline">
-    <mat-label>submitButton</mat-label>
-    <input type="text" matInput [(ngModel)]="data.submitButton">
-  </mat-form-field>
-
-  <mat-form-field class="example-form-field" appearance="outline">
-    <mat-label>cancelButton</mat-label>
-    <input type="text" matInput [(ngModel)]="data.cancelButton">
-  </mat-form-field>
-
-  <button mat-raised-button color="primary" (click)="create()">create</button>
-</div>
+  <section class="demo__section">
+    <h2 class="demo__section-title">Очередь</h2>
+    <div class="demo__grid">
+      <button
+        class="demo__button demo__button--accent"
+        type="button"
+        (click)="showMany()"
+      >
+        12 уведомлений подряд
+      </button>
+      <button
+        class="demo__button demo__button--accent"
+        type="button"
+        (click)="showCenterQueue()"
+      >
+        3 центральных подряд
+      </button>
+      <button
+        class="demo__button"
+        type="button"
+        (click)="notifications.dismissAll()"
+      >
+        Закрыть все
+      </button>
+    </div>
+  </section>
+</main>

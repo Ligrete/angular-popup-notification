@@ -3,8 +3,8 @@
   "compileOnSave": false,
   "compilerOptions": {
     "paths": {
-      "@em-libs/em-popup-notifications": ["./dist/em-popup-notifications"],
-      "@em-libs/em-popup-notifications/*": ["./dist/em-popup-notifications/*"]
+      "@wy/popup-notifications": ["./dist/wy-popup-notifications"],
+      "@wy/popup-notifications/*": ["./dist/wy-popup-notifications/*"]
     },
     "outDir": "./dist/out-tsc",
     "forceConsistentCasingInFileNames": true,

@@ -1,0 +1,116 @@
+<div
+  #card
+  class="notification"
+  [class.notification--success]="notification.type === 'success'"
+  [class.notification--error]="notification.type === 'error'"
+  [class.notification--warning]="notification.type === 'warning'"
+  [class.notification--info]="notification.type === 'info'"
+  [class.notification--compact]="isCompact"
+  [class.notification--leaving]="notification.state === 'leaving'"
+  role="alert"
+  (animationend)="onAnimationEnd($event)"
+>
+  <span class="notification__icon" aria-hidden="true">
+    @switch (notification.type) {
+      @case ('success') {
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          focusable="false"
+          aria-hidden="true"
+        >
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+      }
+      @case ('error') {
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          focusable="false"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <path d="m15 9-6 6M9 9l6 6" />
+        </svg>
+      }
+      @case ('warning') {
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          focusable="false"
+          aria-hidden="true"
+        >
+          <path d="M12 3 2.7 20h18.6L12 3Z" />
+          <path d="M12 9v5M12 17.2v.3" />
+        </svg>
+      }
+      @default {
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          focusable="false"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5M12 8v.3" />
+        </svg>
+      }
+    }
+  </span>
+
+  <div class="notification__body">
+    <p class="notification__title">{{ notification.title }}</p>
+
+    @if (notification.description) {
+      <p class="notification__description">{{ notification.description }}</p>
+    }
+
+    @if (notification.actionLabel) {
+      <button
+        type="button"
+        class="notification__action"
+        (click)="requestAction()"
+      >
+        {{ notification.actionLabel }}
+      </button>
+    }
+  </div>
+
+  @if (notification.dismissible) {
+    <button
+      type="button"
+      class="notification__close"
+      [attr.aria-label]="notification.closeLabel"
+      (click)="requestClose()"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        focusable="false"
+        aria-hidden="true"
+      >
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+  }
+</div>

@@ -1,0 +1,102 @@
+/*
+ * The container is the only part of the library that uses
+ * `ViewEncapsulation.None`: the CDK backdrop and pane are rendered outside the
+ * component template, so their BEM classes have to be styled globally.
+ * Every selector below is prefixed with the `notification-container` block.
+ */
+
+.notification-container {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 16px;
+  pointer-events: none;
+}
+
+.notification-container__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 350px;
+  max-width: calc(var(--notification-viewport-width, 100vw) - 40px);
+  pointer-events: none;
+}
+
+.notification-container__stack--center {
+  width: 560px;
+  max-width: calc(var(--notification-viewport-width, 100vw) - 40px);
+}
+
+.notification-container--bottom-right .notification-container__stack,
+.notification-container--top-right .notification-container__stack,
+.notification-container--bottom-center .notification-container__stack,
+.notification-container--top-center .notification-container__stack,
+.notification-container--center .notification-container__stack {
+  align-items: stretch;
+}
+
+.notification-container--bottom-right,
+.notification-container--bottom-center {
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+}
+
+.notification-container--top-right,
+.notification-container--top-center {
+  padding-top: calc(16px + env(safe-area-inset-top, 0px));
+}
+
+/* Applied to the CDK overlay pane (`panelClass`). */
+.notification-container__panel {
+  position: fixed;
+  z-index: 1001;
+  box-sizing: border-box;
+  max-width: 100%;
+  max-height: 100%;
+  pointer-events: none;
+}
+
+/* Applied together with `notification-container__panel` for the center preset. */
+.notification-container__panel--center {
+  display: block;
+}
+
+/* Applied through the CDK `backdropClass` option. */
+.notification-container__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: rgba(15, 23, 42, 0.48);
+  pointer-events: auto;
+  animation: notification-container-backdrop-in 180ms ease-out both;
+}
+
+@keyframes notification-container-backdrop-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 599px) {
+  .notification-container {
+    padding: 20px;
+    padding-top: calc(20px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .notification-container__stack,
+  .notification-container__stack--center {
+    width: calc(100vw - 40px);
+    max-width: calc(var(--notification-viewport-width, 100vw) - 40px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notification-container__backdrop {
+    animation-duration: 1ms;
+  }
+}

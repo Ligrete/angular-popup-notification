@@ -1,6 +1,9 @@
 {
   "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
-  "dest": "../../dist/em-popup-notifications",
+  "dest": "../../dist/wy-popup-notifications",
+  "assets": [
+    "README.ru.md"
+  ],
   "lib": {
     "entryFile": "src/public-api.ts"
   }

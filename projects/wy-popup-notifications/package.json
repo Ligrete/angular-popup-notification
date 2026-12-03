@@ -1,7 +1,8 @@
 {
-  "name": "@em-libs/em-popup-notifications",
+  "name": "@wy/popup-notifications",
   "version": "0.0.1",
   "peerDependencies": {
+    "@angular/cdk": "^17.0.0",
     "@angular/common": "^17.0.0",
     "@angular/core": "^17.0.0",
     "rxjs": "~7.8.0"

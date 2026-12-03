@@ -77,9 +77,19 @@
             "buildTarget": "angular-popup-notification:build"
           }
         },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "src/**/*.ts",
+              "src/**/*.html"
+            ]
+          }
+        },
         "test": {
           "builder": "@angular-devkit/build-angular:karma",
           "options": {
+            "karmaConfig": "karma.conf.js",
             "polyfills": [
               "zone.js",
               "zone.js/testing"
@@ -99,11 +109,11 @@
         }
       }
     },
-    "em-lib": {
+    "wy-popup-notifications": {
       "projectType": "library",
-      "root": "projects/em-popup-notifications",
-      "sourceRoot": "projects/em-popup-notifications/src",
-      "prefix": "em",
+      "root": "projects/wy-popup-notifications",
+      "sourceRoot": "projects/wy-popup-notifications/src",
+      "prefix": "wy",
       "schematics": {
         "@schematics/angular:component": {
           "style": "scss"
@@ -113,22 +123,32 @@
         "build": {
           "builder": "@angular-devkit/build-angular:ng-packagr",
           "options": {
-            "project": "projects/em-popup-notifications/ng-package.json"
+            "project": "projects/wy-popup-notifications/ng-package.json"
           },
           "configurations": {
             "production": {
-              "tsConfig": "projects/em-popup-notifications/tsconfig.lib.prod.json"
+              "tsConfig": "projects/wy-popup-notifications/tsconfig.lib.prod.json"
             },
             "development": {
-              "tsConfig": "projects/em-popup-notifications/tsconfig.lib.json"
+              "tsConfig": "projects/wy-popup-notifications/tsconfig.lib.json"
             }
           },
           "defaultConfiguration": "production"
         },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "projects/wy-popup-notifications/**/*.ts",
+              "projects/wy-popup-notifications/**/*.html"
+            ]
+          }
+        },
         "test": {
           "builder": "@angular-devkit/build-angular:karma",
           "options": {
-            "tsConfig": "projects/em-popup-notifications/tsconfig.spec.json",
+            "karmaConfig": "karma.conf.js",
+            "tsConfig": "projects/wy-popup-notifications/tsconfig.spec.json",
             "polyfills": [
               "zone.js",
               "zone.js/testing"
